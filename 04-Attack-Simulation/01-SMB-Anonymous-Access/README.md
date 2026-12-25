@@ -78,7 +78,7 @@ The following Windows Security Event IDs were observed:
 | Event ID | Description |
 |---|---|
 | 5140 | A network share was accessed |
-| 5145 | A network share object was checked to see whether client can be granted desired access |
+| 5145 | A network share object was checked to determine whether the client can be granted the requested access. |
 
 The observed events included the Guest account and the source address of the Kali-side connection.
 
