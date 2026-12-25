@@ -121,3 +121,29 @@ The events provided visibility into SMB share access and file-level access check
 This exercise demonstrated how anonymous SMB access can be assessed from a separate Linux machine and how related Windows Security events can be collected and investigated using Splunk.
 
 It also demonstrated the importance of correlating the results of access tests with endpoint audit logs during a SOC investigation.
+
+## 9. Evidence
+
+### 9.1 SMB Service Discovery
+
+![Nmap SMB Discovery](screenshots/01-nmap-smb-discovery.png)
+
+### 9.2 SMB Share Enumeration
+
+![SMB Share Enumeration](screenshots/02-smb-share-enumeration.png)
+
+### 9.3 Anonymous SMB Connection and Directory Listing
+
+![Anonymous SMB Connection](screenshots/03-smb-anonymous-connection-and-directory-listing.png)
+
+### 9.4 File Read Test
+
+![SMB File Read](screenshots/04-smb-file-read.png)
+
+### 9.5 File Content
+
+![SMB File Content](screenshots/05-smb-file-read-content.png)
+
+### 9.6 File Write Attempt
+
+![SMB Write Attempt](screenshots/06-smb-write-attempt.png)
