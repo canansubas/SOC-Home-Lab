@@ -38,7 +38,7 @@ The lab is designed to develop practical cybersecurity skills in SIEM deployment
 - `05-Sysmon`
 - `06-Detection-Rules`
 - `07-Incident-Investigation`
-- `08-Reports`
+- `Reports`
 
 ## Project Status
 
