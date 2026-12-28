@@ -95,3 +95,52 @@ The lab focuses on monitoring the following activities:
 Windows Security Event Logs provide valuable visibility into endpoint activity.
 
 By collecting and analyzing these events in Splunk, the lab establishes a foundation for security monitoring, detection engineering, and incident investigation.
+
+
+## Event ID 4907 – Windows Servicing Activity Analysis
+
+### Objective
+Investigate the unusually high volume of Windows Security Event ID 4907 events observed in Splunk.
+
+### Investigation
+The initial analysis identified 29,311 Event ID 4907 events.
+
+A sample of the raw events showed:
+- Subject: `SYSTEM` (`S-1-5-18`)
+- Object Type: `File`
+- Object Path: Windows servicing package files (`.cat`)
+- Process: `TiWorker.exe`
+
+Further analysis extracted process names from the raw event messages and identified the following processes:
+
+| Process | Event Count |
+|---|---:|
+| `wuaucltcore.exe` | 12,048 |
+| `TiWorker.exe` (version 8247) | 8,861 |
+| `wuaucltcore.exe` (Preview) | 1,933 |
+| `DismHost.exe` | 1,832 |
+| `TiWorker.exe` (version 8456) | 1,600 |
+| `TiWorker.exe` (version 10248) | 1,487 |
+| `DismHost.exe` | 836 |
+| `DismHost.exe` | 714 |
+| **Total** | **29,311** |
+
+### SPL Query
+
+```spl
+index=main host=VM_WIN11 source="WinEventLog:Security" EventCode=4907
+| rex field=Message "Process Name:\s+(?<process_name>[^\r\n]+)"
+| stats count by process_name
+| sort -count
+| head 20
+```
+
+### Findings
+
+The observed processes are associated with Windows Update, component servicing, and Windows image maintenance.
+
+The event volume is consistent with Windows servicing activity in this lab environment. Based on the collected evidence, no direct indication of malicious activity was identified.
+
+### Conclusion
+
+Event ID 4907 demonstrated how high-volume Windows Security events can be investigated using Splunk. Extracting process information from raw event messages helped identify the source of the activity and distinguish expected system maintenance from potentially suspicious behavior.
