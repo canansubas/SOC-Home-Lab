@@ -144,3 +144,7 @@ The event volume is consistent with Windows servicing activity in this lab envir
 ### Conclusion
 
 Event ID 4907 demonstrated how high-volume Windows Security events can be investigated using Splunk. Extracting process information from raw event messages helped identify the source of the activity and distinguish expected system maintenance from potentially suspicious behavior.
+
+
+![Event ID 4907 Process Breakdown](screenshots/07-event-4907-process-breakdown.png)
+![Event ID 4907 Raw Event](screenshots/08-event-4907-raw-event.png)
